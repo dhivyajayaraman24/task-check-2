@@ -15,6 +15,8 @@ export default [
       globals: {
         document: "readonly",
         fetch: "readonly",
+        globalThis: "readonly",
+        history: "readonly",
         React: "readonly",
       },
     },

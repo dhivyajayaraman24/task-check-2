@@ -50,7 +50,8 @@ def run_migrations(settings: DatabaseSettings) -> None:
 
     database_path = _sqlite_path_from_url(settings.url)
     database_path.parent.mkdir(parents=True, exist_ok=True)
-    with sqlite3.connect(database_path) as connection:
+    connection = sqlite3.connect(database_path)
+    try:
         connection.execute("PRAGMA journal_mode=WAL")
         connection.execute("PRAGMA foreign_keys=ON")
         connection.execute(
@@ -101,6 +102,8 @@ def run_migrations(settings: DatabaseSettings) -> None:
             """
         )
         connection.commit()
+    finally:
+        connection.close()
 
 
 def create_app() -> FastAPI:
@@ -134,21 +137,20 @@ def create_app() -> FastAPI:
         allow_headers=["Content-Type", "X-Request-ID"],
     )
     application.include_router(identity_router)
+
+    @application.get("/api/health")
+    async def health(_request: Request) -> dict[str, str]:
+        return {"status": "ok"}
+
+    @application.get("/api/ready")
+    async def ready(request: Request) -> dict[str, str]:
+        configured_settings = getattr(request.app.state, "database_settings", None)
+        database = "sqlite-fallback"
+        if isinstance(configured_settings, DatabaseSettings) and not configured_settings.is_sqlite:
+            database = "postgresql"
+        return {"status": "ok", "database": database}
+
     return application
 
 
 app = create_app()
-
-
-@app.get("/api/health")
-async def health(_request: Request) -> dict[str, str]:
-    return {"status": "ok"}
-
-
-@app.get("/api/ready")
-async def ready(request: Request) -> dict[str, str]:
-    settings = getattr(request.app.state, "database_settings", None)
-    database = "sqlite-fallback"
-    if isinstance(settings, DatabaseSettings) and not settings.is_sqlite:
-        database = "postgresql"
-    return {"status": "ok", "database": database}
