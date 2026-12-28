@@ -1,0 +1,333 @@
+{
+  "source_sha256": "d5b46be5f666382985d78e9f98fac03cdd08d497621979bade93527c759c9a8c",
+  "files": [
+    {
+      "path": "components.css",
+      "size": 11939
+    },
+    {
+      "path": "dialogs/add-branch.html",
+      "size": 971
+    },
+    {
+      "path": "dialogs/add-branch.png",
+      "size": 56131
+    },
+    {
+      "path": "dialogs/add-member.html",
+      "size": 1326
+    },
+    {
+      "path": "dialogs/add-plan.html",
+      "size": 1396
+    },
+    {
+      "path": "dialogs/add-plan.png",
+      "size": 66975
+    },
+    {
+      "path": "dialogs/add-reminder.html",
+      "size": 1090
+    },
+    {
+      "path": "dialogs/add-reminder.png",
+      "size": 76554
+    },
+    {
+      "path": "dialogs/assign-membership.html",
+      "size": 1510
+    },
+    {
+      "path": "dialogs/book-class.html",
+      "size": 976
+    },
+    {
+      "path": "dialogs/commission-rate.html",
+      "size": 1046
+    },
+    {
+      "path": "dialogs/commission-rate.png",
+      "size": 76856
+    },
+    {
+      "path": "dialogs/complete-class.html",
+      "size": 1000
+    },
+    {
+      "path": "dialogs/complete-class.png",
+      "size": 82055
+    },
+    {
+      "path": "dialogs/edit-branch.html",
+      "size": 984
+    },
+    {
+      "path": "dialogs/edit-branch.png",
+      "size": 57521
+    },
+    {
+      "path": "dialogs/edit-class.html",
+      "size": 2130
+    },
+    {
+      "path": "dialogs/edit-class.png",
+      "size": 85419
+    },
+    {
+      "path": "dialogs/edit-member.html",
+      "size": 1165
+    },
+    {
+      "path": "dialogs/edit-plan.html",
+      "size": 1430
+    },
+    {
+      "path": "dialogs/edit-plan.png",
+      "size": 70009
+    },
+    {
+      "path": "dialogs/edit-reminder.html",
+      "size": 1096
+    },
+    {
+      "path": "dialogs/edit-reminder.png",
+      "size": 76941
+    },
+    {
+      "path": "dialogs/flag-discrepancy.html",
+      "size": 1259
+    },
+    {
+      "path": "dialogs/import-records.html",
+      "size": 986
+    },
+    {
+      "path": "dialogs/import-records.png",
+      "size": 81501
+    },
+    {
+      "path": "dialogs/online-payment.html",
+      "size": 1065
+    },
+    {
+      "path": "dialogs/publish-class.html",
+      "size": 2052
+    },
+    {
+      "path": "dialogs/publish-class.png",
+      "size": 94123
+    },
+    {
+      "path": "dialogs/record-payment.html",
+      "size": 1689
+    },
+    {
+      "path": "dialogs/record-personal-training.html",
+      "size": 2155
+    },
+    {
+      "path": "dialogs/remove-reminder.html",
+      "size": 922
+    },
+    {
+      "path": "dialogs/remove-reminder.png",
+      "size": 76532
+    },
+    {
+      "path": "dialogs/renew-membership.html",
+      "size": 946
+    },
+    {
+      "path": "dialogs/resolve-discrepancy.html",
+      "size": 1260
+    },
+    {
+      "path": "digest.md",
+      "size": 17173
+    },
+    {
+      "path": "screens/branches.html",
+      "size": 1764
+    },
+    {
+      "path": "screens/branches.png",
+      "size": 56714
+    },
+    {
+      "path": "screens/check-in-code.html",
+      "size": 724
+    },
+    {
+      "path": "screens/class-detail.html",
+      "size": 1290
+    },
+    {
+      "path": "screens/class-detail.png",
+      "size": 72353
+    },
+    {
+      "path": "screens/classes--bookings.html",
+      "size": 1509
+    },
+    {
+      "path": "screens/classes--timetable.html",
+      "size": 2684
+    },
+    {
+      "path": "screens/closeout--discrepancies.html",
+      "size": 1437
+    },
+    {
+      "path": "screens/closeout--totals.html",
+      "size": 1661
+    },
+    {
+      "path": "screens/commission-detail.html",
+      "size": 946
+    },
+    {
+      "path": "screens/commission-detail.png",
+      "size": 68265
+    },
+    {
+      "path": "screens/commissions.html",
+      "size": 2020
+    },
+    {
+      "path": "screens/commissions.png",
+      "size": 75146
+    },
+    {
+      "path": "screens/feedback-review.html",
+      "size": 549
+    },
+    {
+      "path": "screens/feedback-review.png",
+      "size": 58212
+    },
+    {
+      "path": "screens/feedback.html",
+      "size": 897
+    },
+    {
+      "path": "screens/member-detail.html",
+      "size": 1128
+    },
+    {
+      "path": "screens/member-emails.html",
+      "size": 1073
+    },
+    {
+      "path": "screens/members.html",
+      "size": 1817
+    },
+    {
+      "path": "screens/membership.html",
+      "size": 4065
+    },
+    {
+      "path": "screens/migration.html",
+      "size": 664
+    },
+    {
+      "path": "screens/migration.png",
+      "size": 67998
+    },
+    {
+      "path": "screens/personal-training.html",
+      "size": 826
+    },
+    {
+      "path": "screens/plans.html",
+      "size": 1741
+    },
+    {
+      "path": "screens/plans.png",
+      "size": 64388
+    },
+    {
+      "path": "screens/reminders.html",
+      "size": 1909
+    },
+    {
+      "path": "screens/reminders.png",
+      "size": 72568
+    },
+    {
+      "path": "screens/reports--bookings.html",
+      "size": 3797
+    },
+    {
+      "path": "screens/reports--bookings.png",
+      "size": 110179
+    },
+    {
+      "path": "screens/reports--check-ins.html",
+      "size": 3711
+    },
+    {
+      "path": "screens/reports--check-ins.png",
+      "size": 97451
+    },
+    {
+      "path": "screens/reports--commissions.html",
+      "size": 3597
+    },
+    {
+      "path": "screens/reports--commissions.png",
+      "size": 94568
+    },
+    {
+      "path": "screens/reports--discrepancies.html",
+      "size": 3813
+    },
+    {
+      "path": "screens/reports--discrepancies.png",
+      "size": 96541
+    },
+    {
+      "path": "screens/reports--memberships.html",
+      "size": 3943
+    },
+    {
+      "path": "screens/reports--memberships.png",
+      "size": 113386
+    },
+    {
+      "path": "screens/reports--payments.html",
+      "size": 3929
+    },
+    {
+      "path": "screens/reports--payments.png",
+      "size": 118864
+    },
+    {
+      "path": "screens/scanner.html",
+      "size": 775
+    },
+    {
+      "path": "screens/schedule.html",
+      "size": 2012
+    },
+    {
+      "path": "screens/schedule.png",
+      "size": 116064
+    },
+    {
+      "path": "screens/trainer-schedule.html",
+      "size": 1675
+    },
+    {
+      "path": "screens/transactions.html",
+      "size": 1373
+    },
+    {
+      "path": "tokens.css",
+      "size": 3280
+    },
+    {
+      "path": "ui-contract.json",
+      "size": 62672
+    }
+  ]
+}

@@ -1,0 +1,3128 @@
+{
+  "version": 1,
+  "source_sha256": "d5b46be5f666382985d78e9f98fac03cdd08d497621979bade93527c759c9a8c",
+  "fallback": false,
+  "personas": [
+    "Member",
+    "Front-Desk Staff",
+    "Trainer",
+    "Manager"
+  ],
+  "nav": [
+    {
+      "group": "Management portal",
+      "items": [
+        {
+          "label": "Operational reports",
+          "screen": "reports"
+        },
+        {
+          "label": "Branches",
+          "screen": "branches"
+        },
+        {
+          "label": "Membership plans",
+          "screen": "plans"
+        },
+        {
+          "label": "Class schedule",
+          "screen": "schedule"
+        },
+        {
+          "label": "Commissions",
+          "screen": "commissions"
+        },
+        {
+          "label": "Expiry reminders",
+          "screen": "reminders"
+        },
+        {
+          "label": "Launch import",
+          "screen": "migration"
+        },
+        {
+          "label": "Member feedback",
+          "screen": "feedback-review"
+        }
+      ]
+    },
+    {
+      "group": "Member app",
+      "items": [
+        {
+          "label": "Membership",
+          "screen": "membership"
+        },
+        {
+          "label": "Classes",
+          "screen": "classes"
+        },
+        {
+          "label": "Check-in code",
+          "screen": "check-in-code"
+        },
+        {
+          "label": "Email updates",
+          "screen": "member-emails"
+        },
+        {
+          "label": "Private feedback",
+          "screen": "feedback"
+        }
+      ]
+    },
+    {
+      "group": "Front desk app",
+      "items": [
+        {
+          "label": "Members",
+          "screen": "members"
+        },
+        {
+          "label": "Transactions",
+          "screen": "transactions"
+        },
+        {
+          "label": "Branch closeout",
+          "screen": "closeout"
+        },
+        {
+          "label": "QR check-in",
+          "screen": "scanner"
+        },
+        {
+          "label": "Personal training",
+          "screen": "personal-training"
+        }
+      ]
+    },
+    {
+      "group": "Trainer app",
+      "items": [
+        {
+          "label": "My schedule",
+          "screen": "trainer-schedule"
+        }
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "key": "reports--memberships",
+      "name": "Operational reports",
+      "tab": "Memberships",
+      "personas": [
+        "Manager"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Operational reports"
+        },
+        {
+          "level": 3,
+          "text": "Membership terms in period"
+        },
+        {
+          "level": 3,
+          "text": "Report scope"
+        },
+        {
+          "level": 2,
+          "text": "Memberships records"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Branch",
+          "type": "select",
+          "required": false,
+          "options": [
+            "Consolidated · all authorized branches",
+            "Riverside",
+            "North Loop"
+          ]
+        },
+        {
+          "label": "Period start",
+          "type": "date",
+          "required": true
+        },
+        {
+          "label": "Period end",
+          "type": "date",
+          "required": true
+        },
+        {
+          "label": "Status",
+          "type": "select",
+          "required": false,
+          "options": [
+            "All statuses",
+            "Active",
+            "Expired",
+            "Upcoming"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "label": "Apply filters",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary"
+          ]
+        }
+      ],
+      "tables": [
+        {
+          "label": "Memberships records",
+          "columns": [
+            "Member",
+            "Branch",
+            "Plan",
+            "Term start",
+            "Expiry",
+            "Status"
+          ]
+        }
+      ],
+      "statuses": [
+        "Active",
+        "Expired"
+      ],
+      "states": [],
+      "dialogs": []
+    },
+    {
+      "key": "reports--payments",
+      "name": "Operational reports",
+      "tab": "Payments",
+      "personas": [
+        "Manager"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Operational reports"
+        },
+        {
+          "level": 3,
+          "text": "Payment total"
+        },
+        {
+          "level": 3,
+          "text": "Report scope"
+        },
+        {
+          "level": 2,
+          "text": "Payments records"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Branch",
+          "type": "select",
+          "required": false,
+          "options": [
+            "Consolidated · all authorized branches",
+            "Riverside",
+            "North Loop"
+          ]
+        },
+        {
+          "label": "Period start",
+          "type": "date",
+          "required": true
+        },
+        {
+          "label": "Period end",
+          "type": "date",
+          "required": true
+        },
+        {
+          "label": "Status",
+          "type": "select",
+          "required": false,
+          "options": [
+            "All statuses",
+            "Confirmed",
+            "Recorded"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "label": "Apply filters",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary"
+          ]
+        }
+      ],
+      "tables": [
+        {
+          "label": "Payments records",
+          "columns": [
+            "Reference",
+            "Date",
+            "Member",
+            "Branch",
+            "Method",
+            "Amount",
+            "Source"
+          ]
+        }
+      ],
+      "statuses": [
+        "Provider confirmed",
+        "Staff recorded"
+      ],
+      "states": [],
+      "dialogs": []
+    },
+    {
+      "key": "reports--bookings",
+      "name": "Operational reports",
+      "tab": "Bookings",
+      "personas": [
+        "Manager"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Operational reports"
+        },
+        {
+          "level": 3,
+          "text": "Bookings"
+        },
+        {
+          "level": 3,
+          "text": "Report scope"
+        },
+        {
+          "level": 2,
+          "text": "Bookings records"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Branch",
+          "type": "select",
+          "required": false,
+          "options": [
+            "Consolidated · all authorized branches",
+            "Riverside",
+            "North Loop"
+          ]
+        },
+        {
+          "label": "Period start",
+          "type": "date",
+          "required": true
+        },
+        {
+          "label": "Period end",
+          "type": "date",
+          "required": true
+        },
+        {
+          "label": "Status",
+          "type": "select",
+          "required": false,
+          "options": [
+            "All statuses",
+            "Booked",
+            "Cancelled"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "label": "Apply filters",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary"
+          ]
+        }
+      ],
+      "tables": [
+        {
+          "label": "Bookings records",
+          "columns": [
+            "Booked on",
+            "Member",
+            "Class",
+            "Branch",
+            "Status"
+          ]
+        }
+      ],
+      "statuses": [
+        "Booked"
+      ],
+      "states": [],
+      "dialogs": []
+    },
+    {
+      "key": "reports--check-ins",
+      "name": "Operational reports",
+      "tab": "Check-ins",
+      "personas": [
+        "Manager"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Operational reports"
+        },
+        {
+          "level": 3,
+          "text": "Approved check-ins"
+        },
+        {
+          "level": 3,
+          "text": "Report scope"
+        },
+        {
+          "level": 2,
+          "text": "Check-ins records"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Branch",
+          "type": "select",
+          "required": false,
+          "options": [
+            "Consolidated · all authorized branches",
+            "Riverside",
+            "North Loop"
+          ]
+        },
+        {
+          "label": "Period start",
+          "type": "date",
+          "required": true
+        },
+        {
+          "label": "Period end",
+          "type": "date",
+          "required": true
+        },
+        {
+          "label": "Status",
+          "type": "select",
+          "required": false,
+          "options": [
+            "All statuses",
+            "Approved"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "label": "Apply filters",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary"
+          ]
+        }
+      ],
+      "tables": [
+        {
+          "label": "Check-ins records",
+          "columns": [
+            "Time",
+            "Member",
+            "Branch",
+            "Result"
+          ]
+        }
+      ],
+      "statuses": [
+        "Approved"
+      ],
+      "states": [],
+      "dialogs": []
+    },
+    {
+      "key": "reports--discrepancies",
+      "name": "Operational reports",
+      "tab": "Discrepancies",
+      "personas": [
+        "Manager"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Operational reports"
+        },
+        {
+          "level": 3,
+          "text": "Discrepancies"
+        },
+        {
+          "level": 3,
+          "text": "Report scope"
+        },
+        {
+          "level": 2,
+          "text": "Discrepancies records"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Branch",
+          "type": "select",
+          "required": false,
+          "options": [
+            "Consolidated · all authorized branches",
+            "Riverside",
+            "North Loop"
+          ]
+        },
+        {
+          "label": "Period start",
+          "type": "date",
+          "required": true
+        },
+        {
+          "label": "Period end",
+          "type": "date",
+          "required": true
+        },
+        {
+          "label": "Status",
+          "type": "select",
+          "required": false,
+          "options": [
+            "All statuses",
+            "Open",
+            "Resolved"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "label": "Apply filters",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary"
+          ]
+        }
+      ],
+      "tables": [
+        {
+          "label": "Discrepancies records",
+          "columns": [
+            "Period",
+            "Branch",
+            "Method",
+            "Recorded",
+            "Observed",
+            "Variance",
+            "Note",
+            "Resolution"
+          ]
+        }
+      ],
+      "statuses": [
+        "Open"
+      ],
+      "states": [],
+      "dialogs": []
+    },
+    {
+      "key": "reports--commissions",
+      "name": "Operational reports",
+      "tab": "Commissions",
+      "personas": [
+        "Manager"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Operational reports"
+        },
+        {
+          "level": 3,
+          "text": "Commission total"
+        },
+        {
+          "level": 3,
+          "text": "Report scope"
+        },
+        {
+          "level": 2,
+          "text": "Commissions records"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Branch",
+          "type": "select",
+          "required": false,
+          "options": [
+            "Consolidated · all authorized branches",
+            "Riverside",
+            "North Loop"
+          ]
+        },
+        {
+          "label": "Period start",
+          "type": "date",
+          "required": true
+        },
+        {
+          "label": "Period end",
+          "type": "date",
+          "required": true
+        },
+        {
+          "label": "Status",
+          "type": "select",
+          "required": false,
+          "options": [
+            "All statuses",
+            "Completed"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "label": "Apply filters",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary"
+          ]
+        }
+      ],
+      "tables": [
+        {
+          "label": "Commissions records",
+          "columns": [
+            "Date",
+            "Class",
+            "Branch",
+            "Trainer",
+            "Commission"
+          ]
+        }
+      ],
+      "statuses": [],
+      "states": [],
+      "dialogs": []
+    },
+    {
+      "key": "branches",
+      "name": "Branches",
+      "tab": null,
+      "personas": [
+        "Manager"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Branches"
+        },
+        {
+          "level": 3,
+          "text": "Riverside"
+        },
+        {
+          "level": 3,
+          "text": "North Loop"
+        }
+      ],
+      "fields": [],
+      "actions": [
+        {
+          "label": "Add branch",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-primary"
+          ]
+        },
+        {
+          "label": "Edit branch",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary"
+          ]
+        }
+      ],
+      "tables": [],
+      "statuses": [],
+      "states": [],
+      "dialogs": [
+        "add-branch",
+        "edit-branch"
+      ]
+    },
+    {
+      "key": "plans",
+      "name": "Membership plans",
+      "tab": null,
+      "personas": [
+        "Manager"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Membership plans"
+        },
+        {
+          "level": 3,
+          "text": "Riverside Monthly"
+        },
+        {
+          "level": 3,
+          "text": "North Loop Monthly"
+        },
+        {
+          "level": 3,
+          "text": "All Branch Monthly"
+        }
+      ],
+      "fields": [],
+      "actions": [
+        {
+          "label": "Add plan",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-primary"
+          ]
+        },
+        {
+          "label": "Edit plan",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary"
+          ]
+        }
+      ],
+      "tables": [],
+      "statuses": [],
+      "states": [],
+      "dialogs": [
+        "add-plan",
+        "edit-plan"
+      ]
+    },
+    {
+      "key": "schedule",
+      "name": "Class schedule",
+      "tab": null,
+      "personas": [
+        "Manager"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Class schedule"
+        }
+      ],
+      "fields": [],
+      "actions": [
+        {
+          "label": "Publish class",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-primary"
+          ]
+        },
+        {
+          "label": "View class",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-ghost"
+          ]
+        }
+      ],
+      "tables": [
+        {
+          "label": "Class schedule",
+          "columns": [
+            "Class",
+            "Branch",
+            "Date and time",
+            "Trainer",
+            "Booked / capacity",
+            "Status"
+          ]
+        }
+      ],
+      "statuses": [
+        "Scheduled",
+        "Completed",
+        "Cancelled"
+      ],
+      "states": [],
+      "dialogs": [
+        "publish-class"
+      ]
+    },
+    {
+      "key": "reminders",
+      "name": "Expiry reminders",
+      "tab": null,
+      "personas": [
+        "Manager"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Expiry reminders"
+        }
+      ],
+      "fields": [],
+      "actions": [
+        {
+          "label": "Add reminder",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-primary"
+          ]
+        },
+        {
+          "label": "Edit",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary"
+          ]
+        },
+        {
+          "label": "Remove",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-ghost"
+          ]
+        }
+      ],
+      "tables": [
+        {
+          "label": "Expiry reminder schedule",
+          "columns": [
+            "Send before expiry",
+            "Channel",
+            "Actions"
+          ]
+        }
+      ],
+      "statuses": [],
+      "states": [],
+      "dialogs": [
+        "add-reminder",
+        "edit-reminder",
+        "remove-reminder"
+      ]
+    },
+    {
+      "key": "migration",
+      "name": "Launch import",
+      "tab": null,
+      "personas": [
+        "Manager"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Launch import"
+        },
+        {
+          "level": 2,
+          "text": "Migration dry run"
+        }
+      ],
+      "fields": [],
+      "actions": [],
+      "tables": [],
+      "statuses": [],
+      "states": [],
+      "dialogs": [
+        "import-records"
+      ]
+    },
+    {
+      "key": "feedback-review",
+      "name": "Member feedback",
+      "tab": null,
+      "personas": [
+        "Manager"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Member feedback"
+        }
+      ],
+      "fields": [],
+      "actions": [],
+      "tables": [],
+      "statuses": [],
+      "states": [],
+      "dialogs": []
+    },
+    {
+      "key": "membership",
+      "name": "Membership",
+      "tab": null,
+      "personas": [
+        "Member"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Membership"
+        },
+        {
+          "level": 2,
+          "text": "Riverside Monthly"
+        },
+        {
+          "level": 2,
+          "text": "Upcoming bookings"
+        },
+        {
+          "level": 3,
+          "text": "Mobility flow"
+        },
+        {
+          "level": 2,
+          "text": "Check-in code"
+        },
+        {
+          "level": 2,
+          "text": "Renewal history"
+        }
+      ],
+      "fields": [],
+      "actions": [
+        {
+          "label": "Renew membership",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-primary"
+          ]
+        },
+        {
+          "label": "View timetable",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-ghost"
+          ]
+        },
+        {
+          "label": "View class",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-ghost"
+          ]
+        },
+        {
+          "label": "Show QR code",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary"
+          ]
+        }
+      ],
+      "tables": [
+        {
+          "label": "Renewal history",
+          "columns": [
+            "Date",
+            "Amount",
+            "Outcome"
+          ]
+        }
+      ],
+      "statuses": [
+        "Active",
+        "Confirmed"
+      ],
+      "states": [],
+      "dialogs": [
+        "renew-membership",
+        "online-payment"
+      ]
+    },
+    {
+      "key": "classes--timetable",
+      "name": "Classes",
+      "tab": "Timetable",
+      "personas": [
+        "Member"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Classes"
+        },
+        {
+          "level": 3,
+          "text": "Strength circuit"
+        },
+        {
+          "level": 3,
+          "text": "Mobility flow"
+        },
+        {
+          "level": 3,
+          "text": "Studio ride"
+        },
+        {
+          "level": 3,
+          "text": "Conditioning"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Branch",
+          "type": "select",
+          "required": false,
+          "options": [
+            "All branches",
+            "Riverside",
+            "North Loop"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "label": "View class",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary"
+          ]
+        }
+      ],
+      "tables": [],
+      "statuses": [
+        "2 places left",
+        "Booked",
+        "Full",
+        "Not eligible"
+      ],
+      "states": [],
+      "dialogs": []
+    },
+    {
+      "key": "classes--bookings",
+      "name": "Classes",
+      "tab": "My bookings",
+      "personas": [
+        "Member"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Classes"
+        },
+        {
+          "level": 3,
+          "text": "Mobility flow"
+        }
+      ],
+      "fields": [],
+      "actions": [
+        {
+          "label": "View class",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary"
+          ]
+        }
+      ],
+      "tables": [],
+      "statuses": [
+        "Booked"
+      ],
+      "states": [],
+      "dialogs": []
+    },
+    {
+      "key": "check-in-code",
+      "name": "Check-in code",
+      "tab": null,
+      "personas": [
+        "Member"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Check-in code"
+        },
+        {
+          "level": 2,
+          "text": "Maya Chen"
+        },
+        {
+          "level": 2,
+          "text": "Branch access"
+        }
+      ],
+      "fields": [],
+      "actions": [],
+      "tables": [],
+      "statuses": [
+        "Active"
+      ],
+      "states": [],
+      "dialogs": []
+    },
+    {
+      "key": "member-emails",
+      "name": "Email updates",
+      "tab": null,
+      "personas": [
+        "Member"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Email updates"
+        },
+        {
+          "level": 2,
+          "text": "Email address"
+        },
+        {
+          "level": 2,
+          "text": "Recent emails"
+        }
+      ],
+      "fields": [],
+      "actions": [],
+      "tables": [
+        {
+          "label": "Recent emails",
+          "columns": [
+            "Date",
+            "Subject",
+            "Branch"
+          ]
+        }
+      ],
+      "statuses": [],
+      "states": [],
+      "dialogs": []
+    },
+    {
+      "key": "feedback",
+      "name": "Private feedback",
+      "tab": null,
+      "personas": [
+        "Member"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Private feedback"
+        },
+        {
+          "level": 2,
+          "text": "Leave feedback"
+        },
+        {
+          "level": 2,
+          "text": "My feedback"
+        }
+      ],
+      "fields": [],
+      "actions": [],
+      "tables": [],
+      "statuses": [],
+      "states": [],
+      "dialogs": []
+    },
+    {
+      "key": "members",
+      "name": "Members",
+      "tab": null,
+      "personas": [
+        "Front-Desk Staff"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Members"
+        }
+      ],
+      "fields": [],
+      "actions": [
+        {
+          "label": "Add member",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-primary"
+          ]
+        },
+        {
+          "label": "View member",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-ghost"
+          ]
+        }
+      ],
+      "tables": [
+        {
+          "label": "Members",
+          "columns": [
+            "Member",
+            "Membership plan",
+            "Status",
+            "Expires"
+          ]
+        }
+      ],
+      "statuses": [
+        "Active",
+        "Expired"
+      ],
+      "states": [],
+      "dialogs": [
+        "add-member"
+      ]
+    },
+    {
+      "key": "transactions",
+      "name": "Transactions",
+      "tab": null,
+      "personas": [
+        "Front-Desk Staff"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Transactions"
+        }
+      ],
+      "fields": [],
+      "actions": [
+        {
+          "label": "Record payment",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-primary"
+          ]
+        }
+      ],
+      "tables": [
+        {
+          "label": "Transactions",
+          "columns": [
+            "Reference",
+            "Date",
+            "Member",
+            "Branch",
+            "Method",
+            "Amount",
+            "Source"
+          ]
+        }
+      ],
+      "statuses": [
+        "Provider confirmed",
+        "Staff recorded"
+      ],
+      "states": [],
+      "dialogs": [
+        "record-payment"
+      ]
+    },
+    {
+      "key": "closeout--totals",
+      "name": "Branch closeout",
+      "tab": "Payment totals",
+      "personas": [
+        "Front-Desk Staff"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Branch closeout"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Closeout date",
+          "type": "date",
+          "required": true
+        }
+      ],
+      "actions": [
+        {
+          "label": "Compare totals",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary"
+          ]
+        }
+      ],
+      "tables": [
+        {
+          "label": "Closeout totals",
+          "columns": [
+            "Payment method",
+            "Recorded",
+            "Observed",
+            "Variance"
+          ]
+        }
+      ],
+      "statuses": [],
+      "states": [],
+      "dialogs": [
+        "flag-discrepancy",
+        "resolve-discrepancy"
+      ]
+    },
+    {
+      "key": "closeout--discrepancies",
+      "name": "Branch closeout",
+      "tab": "Discrepancies",
+      "personas": [
+        "Front-Desk Staff"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Branch closeout"
+        }
+      ],
+      "fields": [],
+      "actions": [
+        {
+          "label": "Resolve",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-ghost"
+          ]
+        }
+      ],
+      "tables": [
+        {
+          "label": "Discrepancies",
+          "columns": [
+            "Period",
+            "Branch",
+            "Method",
+            "Recorded",
+            "Observed",
+            "Variance",
+            "Note",
+            "Resolution",
+            "Action"
+          ]
+        }
+      ],
+      "statuses": [
+        "Open"
+      ],
+      "states": [],
+      "dialogs": [
+        "flag-discrepancy",
+        "resolve-discrepancy"
+      ]
+    },
+    {
+      "key": "scanner",
+      "name": "QR check-in",
+      "tab": null,
+      "personas": [
+        "Front-Desk Staff"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "QR check-in"
+        },
+        {
+          "level": 2,
+          "text": "Branch"
+        }
+      ],
+      "fields": [],
+      "actions": [],
+      "tables": [],
+      "statuses": [],
+      "states": [],
+      "dialogs": []
+    },
+    {
+      "key": "personal-training",
+      "name": "Personal training",
+      "tab": null,
+      "personas": [
+        "Front-Desk Staff"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Personal training"
+        }
+      ],
+      "fields": [],
+      "actions": [
+        {
+          "label": "Record completed session",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-primary"
+          ]
+        }
+      ],
+      "tables": [],
+      "statuses": [],
+      "states": [],
+      "dialogs": [
+        "record-personal-training"
+      ]
+    },
+    {
+      "key": "member-detail",
+      "name": "Member details",
+      "tab": null,
+      "personas": [
+        "Front-Desk Staff"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Maya Chen"
+        },
+        {
+          "level": 2,
+          "text": "Membership"
+        },
+        {
+          "level": 2,
+          "text": "Member profile"
+        }
+      ],
+      "fields": [],
+      "actions": [
+        {
+          "label": "Back to members",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-ghost"
+          ]
+        },
+        {
+          "label": "Edit profile",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary"
+          ]
+        },
+        {
+          "label": "Assign membership",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-primary"
+          ]
+        }
+      ],
+      "tables": [],
+      "statuses": [
+        "Active"
+      ],
+      "states": [],
+      "dialogs": [
+        "edit-member",
+        "assign-membership"
+      ]
+    },
+    {
+      "key": "trainer-schedule",
+      "name": "My schedule",
+      "tab": null,
+      "personas": [
+        "Trainer"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "My schedule"
+        }
+      ],
+      "fields": [],
+      "actions": [
+        {
+          "label": "View class",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-ghost"
+          ]
+        }
+      ],
+      "tables": [
+        {
+          "label": "Class schedule",
+          "columns": [
+            "Class",
+            "Branch",
+            "Date and time",
+            "Trainer",
+            "Booked / capacity",
+            "Status"
+          ]
+        }
+      ],
+      "statuses": [
+        "Scheduled",
+        "Completed",
+        "Cancelled"
+      ],
+      "states": [],
+      "dialogs": []
+    },
+    {
+      "key": "commissions",
+      "name": "Commissions",
+      "tab": null,
+      "personas": [
+        "Manager",
+        "Trainer"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Commissions"
+        },
+        {
+          "level": 3,
+          "text": "Total earned"
+        },
+        {
+          "level": 3,
+          "text": "Eligible completed classes"
+        },
+        {
+          "level": 3,
+          "text": "Current configured rate"
+        }
+      ],
+      "fields": [],
+      "actions": [
+        {
+          "label": "Configure rate",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-primary"
+          ]
+        },
+        {
+          "label": "View commission",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-ghost"
+          ]
+        }
+      ],
+      "tables": [
+        {
+          "label": "Commissions",
+          "columns": [
+            "Completed class",
+            "Date",
+            "Branch",
+            "Trainer",
+            "Commission"
+          ]
+        }
+      ],
+      "statuses": [],
+      "states": [],
+      "dialogs": [
+        "commission-rate"
+      ]
+    },
+    {
+      "key": "class-detail",
+      "name": "Class details",
+      "tab": null,
+      "personas": [
+        "Manager",
+        "Member",
+        "Trainer"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Strength circuit"
+        },
+        {
+          "level": 2,
+          "text": "Session details"
+        },
+        {
+          "level": 2,
+          "text": "Class roster"
+        },
+        {
+          "level": 2,
+          "text": "Your booking"
+        }
+      ],
+      "fields": [],
+      "actions": [
+        {
+          "label": "Back to schedule",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-ghost"
+          ]
+        },
+        {
+          "label": "Edit class",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary"
+          ]
+        },
+        {
+          "label": "Back to classes",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-ghost"
+          ]
+        },
+        {
+          "label": "Book class",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-primary"
+          ]
+        }
+      ],
+      "tables": [
+        {
+          "label": "Class roster",
+          "columns": [
+            "Member",
+            "Status"
+          ]
+        }
+      ],
+      "statuses": [
+        "Scheduled",
+        "Booked"
+      ],
+      "states": [],
+      "dialogs": [
+        "edit-class",
+        "complete-class",
+        "book-class"
+      ]
+    },
+    {
+      "key": "commission-detail",
+      "name": "Commission details",
+      "tab": null,
+      "personas": [
+        "Manager",
+        "Trainer"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Commission details"
+        },
+        {
+          "level": 2,
+          "text": "Commission source"
+        }
+      ],
+      "fields": [],
+      "actions": [
+        {
+          "label": "Back to commissions",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-ghost"
+          ]
+        },
+        {
+          "label": "View completed class",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary"
+          ]
+        }
+      ],
+      "tables": [],
+      "statuses": [],
+      "states": [],
+      "dialogs": []
+    }
+  ],
+  "dialogs": [
+    {
+      "key": "add-branch",
+      "name": "Add branch",
+      "screen": "branches",
+      "personas": [
+        "Manager"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "text": "Add branch"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Branch name",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "actions": [
+        {
+          "label": "Close dialog",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-icon"
+          ]
+        },
+        {
+          "label": "Cancel",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary"
+          ]
+        },
+        {
+          "label": "Add branch",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-primary"
+          ]
+        }
+      ],
+      "tables": [],
+      "statuses": [],
+      "states": [],
+      "footer_actions": [
+        "Cancel",
+        "Add branch"
+      ]
+    },
+    {
+      "key": "edit-branch",
+      "name": "Edit branch",
+      "screen": "branches",
+      "personas": [
+        "Manager"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "text": "Edit branch"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Branch name",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "actions": [
+        {
+          "label": "Close dialog",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-icon"
+          ]
+        },
+        {
+          "label": "Cancel",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary"
+          ]
+        },
+        {
+          "label": "Save branch",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-primary"
+          ]
+        }
+      ],
+      "tables": [],
+      "statuses": [],
+      "states": [],
+      "footer_actions": [
+        "Cancel",
+        "Save branch"
+      ]
+    },
+    {
+      "key": "add-plan",
+      "name": "Add plan",
+      "screen": "plans",
+      "personas": [
+        "Manager"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "text": "Add plan"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Plan name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "label": "Price (USD)",
+          "type": "number",
+          "required": true
+        },
+        {
+          "label": "Riverside",
+          "type": "checkbox",
+          "required": false
+        },
+        {
+          "label": "North Loop",
+          "type": "checkbox",
+          "required": false
+        }
+      ],
+      "actions": [
+        {
+          "label": "Close dialog",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-icon"
+          ]
+        },
+        {
+          "label": "Cancel",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary"
+          ]
+        },
+        {
+          "label": "Add plan",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-primary"
+          ]
+        }
+      ],
+      "tables": [],
+      "statuses": [],
+      "states": [],
+      "footer_actions": [
+        "Cancel",
+        "Add plan"
+      ]
+    },
+    {
+      "key": "edit-plan",
+      "name": "Edit plan",
+      "screen": "plans",
+      "personas": [
+        "Manager"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "text": "Edit plan"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Plan name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "label": "Price (USD)",
+          "type": "number",
+          "required": true
+        },
+        {
+          "label": "Riverside",
+          "type": "checkbox",
+          "required": false
+        },
+        {
+          "label": "North Loop",
+          "type": "checkbox",
+          "required": false
+        }
+      ],
+      "actions": [
+        {
+          "label": "Close dialog",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-icon"
+          ]
+        },
+        {
+          "label": "Cancel",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary"
+          ]
+        },
+        {
+          "label": "Save plan",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-primary"
+          ]
+        }
+      ],
+      "tables": [],
+      "statuses": [],
+      "states": [],
+      "footer_actions": [
+        "Cancel",
+        "Save plan"
+      ]
+    },
+    {
+      "key": "publish-class",
+      "name": "Publish class",
+      "screen": "schedule",
+      "personas": [
+        "Manager"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "text": "Publish class"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Class name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "label": "Branch",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Riverside",
+            "North Loop"
+          ]
+        },
+        {
+          "label": "Date",
+          "type": "date",
+          "required": true
+        },
+        {
+          "label": "Time (UTC)",
+          "type": "time",
+          "required": true
+        },
+        {
+          "label": "Capacity",
+          "type": "number",
+          "required": true
+        },
+        {
+          "label": "Assigned trainer",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Ellis Brooks",
+            "Avery Morgan"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "label": "Close dialog",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-icon"
+          ]
+        },
+        {
+          "label": "Cancel",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary"
+          ]
+        },
+        {
+          "label": "Publish class",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-primary"
+          ]
+        }
+      ],
+      "tables": [],
+      "statuses": [],
+      "states": [],
+      "footer_actions": [
+        "Cancel",
+        "Publish class"
+      ]
+    },
+    {
+      "key": "edit-class",
+      "name": "Edit class",
+      "screen": "class-detail",
+      "personas": [
+        "Manager"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "text": "Edit class"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Class name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "label": "Branch",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Riverside",
+            "North Loop"
+          ]
+        },
+        {
+          "label": "Date",
+          "type": "date",
+          "required": true
+        },
+        {
+          "label": "Time (UTC)",
+          "type": "time",
+          "required": true
+        },
+        {
+          "label": "Capacity",
+          "type": "number",
+          "required": true
+        },
+        {
+          "label": "Assigned trainer",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Ellis Brooks",
+            "Avery Morgan"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "label": "Close dialog",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-icon"
+          ]
+        },
+        {
+          "label": "Cancel",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary"
+          ]
+        },
+        {
+          "label": "Save class",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-primary"
+          ]
+        }
+      ],
+      "tables": [],
+      "statuses": [],
+      "states": [],
+      "footer_actions": [
+        "Cancel",
+        "Save class"
+      ]
+    },
+    {
+      "key": "complete-class",
+      "name": "Record completion",
+      "screen": "class-detail",
+      "personas": [
+        "Manager"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "text": "Record completion"
+        }
+      ],
+      "fields": [],
+      "actions": [
+        {
+          "label": "Close dialog",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-icon"
+          ]
+        },
+        {
+          "label": "Cancel",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary"
+          ]
+        },
+        {
+          "label": "Record completion",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-primary"
+          ]
+        }
+      ],
+      "tables": [],
+      "statuses": [],
+      "states": [],
+      "footer_actions": [
+        "Cancel",
+        "Record completion"
+      ]
+    },
+    {
+      "key": "commission-rate",
+      "name": "Configure commission rate",
+      "screen": "commissions",
+      "personas": [
+        "Manager"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "text": "Configure commission rate"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Rate per completed group class (USD)",
+          "type": "number",
+          "required": true
+        }
+      ],
+      "actions": [
+        {
+          "label": "Close dialog",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-icon"
+          ]
+        },
+        {
+          "label": "Cancel",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary"
+          ]
+        },
+        {
+          "label": "Save commission rate",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-primary"
+          ]
+        }
+      ],
+      "tables": [],
+      "statuses": [],
+      "states": [],
+      "footer_actions": [
+        "Cancel",
+        "Save commission rate"
+      ]
+    },
+    {
+      "key": "add-reminder",
+      "name": "Add reminder",
+      "screen": "reminders",
+      "personas": [
+        "Manager"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "text": "Add reminder"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Days before expiry",
+          "type": "number",
+          "required": true
+        }
+      ],
+      "actions": [
+        {
+          "label": "Close dialog",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-icon"
+          ]
+        },
+        {
+          "label": "Cancel",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary"
+          ]
+        },
+        {
+          "label": "Add reminder",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-primary"
+          ]
+        }
+      ],
+      "tables": [],
+      "statuses": [],
+      "states": [],
+      "footer_actions": [
+        "Cancel",
+        "Add reminder"
+      ]
+    },
+    {
+      "key": "edit-reminder",
+      "name": "Edit reminder",
+      "screen": "reminders",
+      "personas": [
+        "Manager"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "text": "Edit reminder"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Days before expiry",
+          "type": "number",
+          "required": true
+        }
+      ],
+      "actions": [
+        {
+          "label": "Close dialog",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-icon"
+          ]
+        },
+        {
+          "label": "Cancel",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary"
+          ]
+        },
+        {
+          "label": "Save reminder",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-primary"
+          ]
+        }
+      ],
+      "tables": [],
+      "statuses": [],
+      "states": [],
+      "footer_actions": [
+        "Cancel",
+        "Save reminder"
+      ]
+    },
+    {
+      "key": "remove-reminder",
+      "name": "Remove reminder",
+      "screen": "reminders",
+      "personas": [
+        "Manager"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "text": "Remove reminder"
+        }
+      ],
+      "fields": [],
+      "actions": [
+        {
+          "label": "Close dialog",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-icon"
+          ]
+        },
+        {
+          "label": "Cancel",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary"
+          ]
+        },
+        {
+          "label": "Remove reminder",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-primary"
+          ]
+        }
+      ],
+      "tables": [],
+      "statuses": [],
+      "states": [],
+      "footer_actions": [
+        "Cancel",
+        "Remove reminder"
+      ]
+    },
+    {
+      "key": "import-records",
+      "name": "Import validated records",
+      "screen": "migration",
+      "personas": [
+        "Manager"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "text": "Import validated records"
+        }
+      ],
+      "fields": [],
+      "actions": [
+        {
+          "label": "Close dialog",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-icon"
+          ]
+        },
+        {
+          "label": "Cancel",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary"
+          ]
+        },
+        {
+          "label": "Import validated records",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-primary"
+          ]
+        }
+      ],
+      "tables": [],
+      "statuses": [],
+      "states": [],
+      "footer_actions": [
+        "Cancel",
+        "Import validated records"
+      ]
+    },
+    {
+      "key": "renew-membership",
+      "name": "Renew membership",
+      "screen": "membership",
+      "personas": [
+        "Member"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "text": "Renew membership"
+        }
+      ],
+      "fields": [],
+      "actions": [
+        {
+          "label": "Close dialog",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-icon"
+          ]
+        },
+        {
+          "label": "Cancel",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary"
+          ]
+        },
+        {
+          "label": "Continue to payment",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-primary"
+          ]
+        }
+      ],
+      "tables": [],
+      "statuses": [],
+      "states": [],
+      "footer_actions": [
+        "Cancel",
+        "Continue to payment"
+      ]
+    },
+    {
+      "key": "online-payment",
+      "name": "Online payment",
+      "screen": "membership",
+      "personas": [
+        "Member"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "text": "Online payment"
+        }
+      ],
+      "fields": [],
+      "actions": [
+        {
+          "label": "Close dialog",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-icon"
+          ]
+        },
+        {
+          "label": "Cancel",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary"
+          ]
+        },
+        {
+          "label": "Apply payment outcome",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-primary"
+          ]
+        }
+      ],
+      "tables": [],
+      "statuses": [],
+      "states": [],
+      "footer_actions": [
+        "Cancel",
+        "Apply payment outcome"
+      ]
+    },
+    {
+      "key": "book-class",
+      "name": "Book class",
+      "screen": "class-detail",
+      "personas": [
+        "Member"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "text": "Book class"
+        }
+      ],
+      "fields": [],
+      "actions": [
+        {
+          "label": "Close dialog",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-icon"
+          ]
+        },
+        {
+          "label": "Cancel",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary"
+          ]
+        },
+        {
+          "label": "Confirm booking",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-primary"
+          ]
+        }
+      ],
+      "tables": [],
+      "statuses": [],
+      "states": [],
+      "footer_actions": [
+        "Cancel",
+        "Confirm booking"
+      ]
+    },
+    {
+      "key": "add-member",
+      "name": "Add member",
+      "screen": "members",
+      "personas": [
+        "Front-Desk Staff"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "text": "Add member"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Full name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "label": "Email",
+          "type": "email",
+          "required": true
+        },
+        {
+          "label": "Branch",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Riverside"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "label": "Close dialog",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-icon"
+          ]
+        },
+        {
+          "label": "Cancel",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary"
+          ]
+        },
+        {
+          "label": "Add member",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-primary"
+          ]
+        }
+      ],
+      "tables": [],
+      "statuses": [],
+      "states": [],
+      "footer_actions": [
+        "Cancel",
+        "Add member"
+      ]
+    },
+    {
+      "key": "edit-member",
+      "name": "Edit member profile",
+      "screen": "member-detail",
+      "personas": [
+        "Front-Desk Staff"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "text": "Edit member profile"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Full name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "label": "Email",
+          "type": "email",
+          "required": true
+        }
+      ],
+      "actions": [
+        {
+          "label": "Close dialog",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-icon"
+          ]
+        },
+        {
+          "label": "Cancel",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary"
+          ]
+        },
+        {
+          "label": "Save profile",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-primary"
+          ]
+        }
+      ],
+      "tables": [],
+      "statuses": [],
+      "states": [],
+      "footer_actions": [
+        "Cancel",
+        "Save profile"
+      ]
+    },
+    {
+      "key": "assign-membership",
+      "name": "Assign membership",
+      "screen": "member-detail",
+      "personas": [
+        "Front-Desk Staff"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "text": "Assign membership"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Membership plan",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Riverside Monthly",
+            "North Loop Monthly",
+            "All Branch Monthly"
+          ]
+        },
+        {
+          "label": "Term start",
+          "type": "date",
+          "required": true
+        },
+        {
+          "label": "Expiry date",
+          "type": "date",
+          "required": true
+        }
+      ],
+      "actions": [
+        {
+          "label": "Close dialog",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-icon"
+          ]
+        },
+        {
+          "label": "Cancel",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary"
+          ]
+        },
+        {
+          "label": "Save membership",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-primary"
+          ]
+        }
+      ],
+      "tables": [],
+      "statuses": [],
+      "states": [],
+      "footer_actions": [
+        "Cancel",
+        "Save membership"
+      ]
+    },
+    {
+      "key": "record-payment",
+      "name": "Record payment",
+      "screen": "transactions",
+      "personas": [
+        "Front-Desk Staff"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "text": "Record payment"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Member",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Maya Chen",
+            "Noah Patel",
+            "Zoe Davis"
+          ]
+        },
+        {
+          "label": "Payment method",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Cash",
+            "External card terminal"
+          ]
+        },
+        {
+          "label": "Amount (USD)",
+          "type": "number",
+          "required": true
+        }
+      ],
+      "actions": [
+        {
+          "label": "Close dialog",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-icon"
+          ]
+        },
+        {
+          "label": "Cancel",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary"
+          ]
+        },
+        {
+          "label": "Record payment",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-primary"
+          ]
+        }
+      ],
+      "tables": [],
+      "statuses": [],
+      "states": [],
+      "footer_actions": [
+        "Cancel",
+        "Record payment"
+      ]
+    },
+    {
+      "key": "flag-discrepancy",
+      "name": "Flag discrepancy",
+      "screen": "closeout",
+      "personas": [
+        "Front-Desk Staff"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "text": "Flag discrepancy"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Observed total (USD)",
+          "type": "number",
+          "required": true
+        },
+        {
+          "label": "Reason or note",
+          "type": "textarea",
+          "required": true
+        }
+      ],
+      "actions": [
+        {
+          "label": "Close dialog",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-icon"
+          ]
+        },
+        {
+          "label": "Cancel",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary"
+          ]
+        },
+        {
+          "label": "Flag discrepancy",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-primary"
+          ]
+        }
+      ],
+      "tables": [],
+      "statuses": [],
+      "states": [],
+      "footer_actions": [
+        "Cancel",
+        "Flag discrepancy"
+      ]
+    },
+    {
+      "key": "resolve-discrepancy",
+      "name": "Resolve discrepancy",
+      "screen": "closeout",
+      "personas": [
+        "Front-Desk Staff"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "text": "Resolve discrepancy"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Resolution note",
+          "type": "textarea",
+          "required": true
+        }
+      ],
+      "actions": [
+        {
+          "label": "Close dialog",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-icon"
+          ]
+        },
+        {
+          "label": "Cancel",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary"
+          ]
+        },
+        {
+          "label": "Record resolution",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-primary"
+          ]
+        }
+      ],
+      "tables": [],
+      "statuses": [],
+      "states": [],
+      "footer_actions": [
+        "Cancel",
+        "Record resolution"
+      ]
+    },
+    {
+      "key": "record-personal-training",
+      "name": "Record completed session",
+      "screen": "personal-training",
+      "personas": [
+        "Front-Desk Staff"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "text": "Record completed session"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Member",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Select a member",
+            "Maya Chen",
+            "Noah Patel",
+            "Zoe Davis"
+          ]
+        },
+        {
+          "label": "Session branch",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Riverside"
+          ]
+        },
+        {
+          "label": "Trainer",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Ellis Brooks",
+            "Avery Morgan"
+          ]
+        },
+        {
+          "label": "Completion date",
+          "type": "date",
+          "required": true
+        },
+        {
+          "label": "Completion time (UTC)",
+          "type": "time",
+          "required": true
+        }
+      ],
+      "actions": [
+        {
+          "label": "Close dialog",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-icon"
+          ]
+        },
+        {
+          "label": "Cancel",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-secondary"
+          ]
+        },
+        {
+          "label": "Record completed session",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-primary"
+          ]
+        }
+      ],
+      "tables": [],
+      "statuses": [],
+      "states": [],
+      "footer_actions": [
+        "Cancel",
+        "Record completed session"
+      ]
+    }
+  ],
+  "formats": {
+    "examples": [
+      {
+        "fn": "date",
+        "input": "2026-01-04",
+        "output": "Jan 4, 2026"
+      },
+      {
+        "fn": "date",
+        "input": "2027-01-04",
+        "output": "Jan 4, 2027"
+      },
+      {
+        "fn": "dateTime",
+        "input": 1799055000000,
+        "output": "Jan 4, 2027, 9:30 AM UTC"
+      },
+      {
+        "fn": "period",
+        "input": [
+          2027,
+          1
+        ],
+        "output": "Q1 2027"
+      }
+    ]
+  },
+  "fonts": {
+    "body": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+    "h1": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+    "btn": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif"
+  },
+  "prototype_only": [
+    {
+      "id": "persona-switcher",
+      "description": "Switches between the four documented personas for review",
+      "selector": "#persona"
+    },
+    {
+      "id": "provider-outcome",
+      "description": "Simulates provider confirmation, pending, failure and cancellation without collecting card data",
+      "selector": "#provider-outcome"
+    },
+    {
+      "id": "scan-simulation",
+      "description": "Simulates a camera scan and permits unreadable, expired and branch-denied outcomes",
+      "selector": "#scan-simulation"
+    },
+    {
+      "id": "sample-qr",
+      "description": "Displays the illustrative member QR rather than authenticating entry",
+      "selector": "#sample-qr"
+    },
+    {
+      "id": "dry-run-fixture",
+      "description": "Uses an example legacy export to demonstrate dry-run exceptions and import",
+      "selector": "#dry-run-fixture"
+    },
+    {
+      "id": "email-simulation",
+      "description": "Shows email events and reminder behavior without sending email",
+      "selector": null
+    },
+    {
+      "id": "released-place",
+      "description": "Demonstrates a roster place released outside the member app, without defining cancellation rules",
+      "selector": "#released-place"
+    },
+    {
+      "id": "last-place",
+      "description": "Simulates another member taking the final place at booking confirmation",
+      "selector": "#last-place"
+    },
+    {
+      "id": "feedback-member-preview",
+      "description": "Simulates signing in as a sample member for feedback only",
+      "selector": "#feedback-member"
+    },
+    {
+      "id": "feedback-review-scope-preview",
+      "description": "Simulates managers with different branch assignments for feedback review",
+      "selector": "#feedback-review-scope"
+    }
+  ]
+}
