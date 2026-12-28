@@ -1,0 +1,97 @@
+{
+  "feature": "FEAT-000 Project and UI Foundation",
+  "version": 1,
+  "generatedAt": "2026-01-15T12:00:00Z",
+  "sessions": [
+    {
+      "id": "session-member-elena-park",
+      "signedIn": true,
+      "actor": {
+        "id": "actor-member-elena-park",
+        "kind": "managed_identity",
+        "displayName": "Elena Park"
+      },
+      "scope": ["member"],
+      "grants": ["member"],
+      "roleNavigation": {
+        "group": "Member app",
+        "items": ["Membership", "Classes", "Check-in code", "Private feedback"]
+      }
+    },
+    {
+      "id": "session-front-desk-jonah-reed",
+      "signedIn": true,
+      "actor": {
+        "id": "actor-front-desk-jonah-reed",
+        "kind": "managed_identity",
+        "displayName": "Jonah Reed"
+      },
+      "scope": ["front_desk"],
+      "grants": ["front_desk"],
+      "roleNavigation": {
+        "group": "Front desk app",
+        "items": ["Members", "Transactions", "Branch closeout", "QR check-in", "Personal training"]
+      }
+    },
+    {
+      "id": "session-trainer-talia-brooks",
+      "signedIn": true,
+      "actor": {
+        "id": "actor-trainer-talia-brooks",
+        "kind": "managed_identity",
+        "displayName": "Talia Brooks"
+      },
+      "scope": ["trainer"],
+      "grants": ["trainer"],
+      "roleNavigation": {
+        "group": "Trainer app",
+        "items": ["My schedule"]
+      }
+    },
+    {
+      "id": "session-manager-priya-nair",
+      "signedIn": true,
+      "actor": {
+        "id": "actor-manager-priya-nair",
+        "kind": "managed_identity",
+        "displayName": "Priya Nair"
+      },
+      "scope": ["manager"],
+      "grants": ["manager"],
+      "roleNavigation": {
+        "group": "Management portal",
+        "items": [
+          "Operational reports",
+          "Branches",
+          "Membership plans",
+          "Class schedule",
+          "Commissions",
+          "Launch import",
+          "Member feedback"
+        ]
+      }
+    }
+  ],
+  "dialogCases": [
+    {
+      "id": "dialog-add-branch",
+      "title": "Add branch",
+      "headerControls": ["close"],
+      "closeGlyph": "multiplication sign",
+      "footerAlignment": "right",
+      "footerActions": ["Cancel", "Add branch"],
+      "primaryAction": "Add branch"
+    }
+  ],
+  "healthChecks": [],
+  "scenarios": {
+    "FAC-001": [],
+    "FAC-002": [
+      "session-member-elena-park",
+      "session-front-desk-jonah-reed",
+      "session-trainer-talia-brooks",
+      "session-manager-priya-nair",
+      "dialog-add-branch"
+    ]
+  }
+}
